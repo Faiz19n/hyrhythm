@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Song - HYRYTHM</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        body, html { overflow: hidden; margin: 0; }
+        .song-btn-text {
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+            text-align: center;
+        }
+        /* CSS TOMBOL POJOK KIRI ATAS */
+        .btn-top-left {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 120px;
+            z-index: 100; /* Memastikan tombol selalu ada di lapisan paling depan */
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <main class="wireframe">
+        <a href="{% url 'web_menu' %}" class="frame btn-back btn-top-left" style="text-decoration: none;">
+            <span class="text-wrapper-2" style="font-size: 14px;">BACK</span>
+        </a>
+
+        <h1 class="text-wrapper-3" style="margin-top: 10px;">SELECT SONG</h1>
+        
+        <div style="height: 65vh; overflow-y: auto; width: 100%; padding: 10px 20px; margin-top: 10px;">
+            <div class="btn-container" style="display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                {% for song in songs %}
+                <a href="?song={{ song }}" class="frame" style="width: 85%; text-decoration: none; padding: 10px; display: flex; align-items: center;">
+                    <span class="text-wrapper-2 song-btn-text" title="{{ song }}">{{ song }}</span>
+                </a>
+                {% empty %}
+                <p style="color: white;">No songs found in database.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+</body>
+</html>

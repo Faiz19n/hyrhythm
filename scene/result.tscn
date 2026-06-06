@@ -1,0 +1,399 @@
+[gd_scene load_steps=21 format=3 uid="uid://1hysw38b8xub"]
+
+[ext_resource type="Script" uid="uid://byyvq1yfjbbe3" path="res://scripts/result.gd" id="1_qsw1a"]
+[ext_resource type="Script" uid="uid://d082dg1ix8mlw" path="res://scripts/music_window.gd" id="2_rns4y"]
+[ext_resource type="Texture2D" uid="uid://c8w3yf5wi1q7j" path="res://icon.svg" id="4_hmv3k"]
+[ext_resource type="FontFile" uid="uid://sbsfpmmy5hbq" path="res://assets/zpix.ttf" id="4_qsw1a"]
+
+[sub_resource type="Gradient" id="Gradient_n4st5"]
+colors = PackedColorArray(0.32630786, 0.30051574, 0.7765237, 1, 1, 0.5137255, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_negk7"]
+gradient = SubResource("Gradient_n4st5")
+fill_to = Vector2(0, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_negk7"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 31
+corner_radius_top_right = 31
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lfu3g"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.16078432, 0.13725491, 0.30588236, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wr5rm"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f4xqo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2jm7d"]
+font = ExtResource("4_qsw1a")
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rns4y"]
+font = ExtResource("4_qsw1a")
+font_size = 38
+font_color = Color(0.96976703, 0.96460587, 7.70092e-07, 1)
+outline_size = 6
+outline_color = Color(0.7824296, 0.5965626, 0.21170709, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_sld1i"]
+font = ExtResource("4_qsw1a")
+font_size = 60
+font_color = Color(0.80784315, 0.77254903, 0.08235294, 1)
+outline_size = 15
+outline_color = Color(0.7019608, 0.67058825, 0.07058824, 1)
+
+[sub_resource type="InputEventKey" id="InputEventKey_yh5un"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_qsw1a"]
+events = [SubResource("InputEventKey_yh5un")]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ky1nh"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_qsw1a"]
+font = ExtResource("4_qsw1a")
+font_size = 38
+font_color = Color(0.8071348, 0.77297866, 0.08392341, 1)
+outline_size = 6
+outline_color = Color(0.6213594, 0.59390354, 0.061922044, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_54vub"]
+font = ExtResource("4_qsw1a")
+font_size = 38
+font_color = Color(0.8650864, 0.23285136, 0.7714716, 1)
+outline_size = 6
+outline_color = Color(0.7818771, 0.14589483, 0.69463825, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3vi36"]
+font = ExtResource("4_qsw1a")
+font_size = 38
+font_color = Color(0.358869, 0.8821672, 0.25865024, 1)
+outline_size = 6
+outline_color = Color(0.22701636, 0.5348909, 0.16918856, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_pbylj"]
+font = ExtResource("4_qsw1a")
+font_size = 38
+font_color = Color(0.9998248, 0.2702111, 0.24781436, 1)
+outline_size = 6
+outline_color = Color(0.86878616, 0, 0.08970211, 1)
+
+[node name="Result" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qsw1a")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_negk7")
+metadata/_edit_lock_ = true
+
+[node name="Dimmer" type="ColorRect" parent="Background"]
+self_modulate = Color(1, 1, 1, 0.4509804)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="Window" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = 50.0
+offset_right = -100.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_negk7")
+script = ExtResource("2_rns4y")
+max_bounds = Vector2(200, 100)
+
+[node name="ColorRect" type="ColorRect" parent="Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 305.0
+offset_right = -641.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.69965345, 0.69965345, 0.69965345, 1)
+
+[node name="Dock" type="Panel" parent="Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -513.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lfu3g")
+
+[node name="DragButton" type="Button" parent="Window/Dock"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_wr5rm")
+flat = true
+
+[node name="DetailsPanel" type="Panel" parent="Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 288.0
+offset_top = 47.0
+offset_right = -26.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_f4xqo")
+
+[node name="CoverImage" type="TextureRect" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 65.0
+offset_top = 59.0
+offset_right = -373.0
+offset_bottom = -229.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_hmv3k")
+expand_mode = 1
+
+[node name="ScoreLabel" type="Label" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 326.0
+offset_top = 227.0
+offset_right = -43.0
+offset_bottom = -229.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Score :"
+label_settings = SubResource("LabelSettings_2jm7d")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ComboLabel" type="Label" parent="Window/DetailsPanel"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 294.0
+offset_right = 292.0
+offset_bottom = 333.0
+text = "MAX Combo :"
+label_settings = SubResource("LabelSettings_rns4y")
+
+[node name="TitleLabel" type="Label" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 300.0
+offset_top = 98.0
+offset_right = -16.0
+offset_bottom = -358.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Tittle"
+label_settings = SubResource("LabelSettings_2jm7d")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AccuracyLabel" type="Label" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 327.0
+offset_top = 153.0
+offset_right = -42.0
+offset_bottom = -267.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "100.00%"
+label_settings = SubResource("LabelSettings_sld1i")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ReplayButton" type="Button" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 350.0
+offset_top = 393.0
+offset_right = -93.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.15127593, 0.15127611, 0.15127608, 1)
+theme_override_colors/font_pressed_color = Color(0.7162962, 0.7162962, 0.7162962, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_qsw1a")
+theme_override_font_sizes/font_size = 25
+text = "Replay"
+flat = true
+
+[node name="BackButton" type="Button" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 78.0
+offset_top = 393.0
+offset_right = -365.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.15127593, 0.15127611, 0.15127608, 1)
+theme_override_colors/font_pressed_color = Color(0.7162962, 0.7162962, 0.7162962, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_qsw1a")
+theme_override_font_sizes/font_size = 25
+shortcut = SubResource("Shortcut_qsw1a")
+text = "Back"
+flat = true
+
+[node name="SidePanel" type="Panel" parent="Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 34.0
+offset_right = -699.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ky1nh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Window/SidePanel"]
+layout_mode = 0
+offset_top = 45.0
+offset_right = 232.0
+offset_bottom = 433.0
+
+[node name="MarginContainer" type="MarginContainer" parent="Window/SidePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PerfectLabel" type="Label" parent="Window/SidePanel/VBoxContainer/MarginContainer"]
+layout_mode = 2
+text = "Perfect :"
+label_settings = SubResource("LabelSettings_qsw1a")
+
+[node name="MarginContainer2" type="MarginContainer" parent="Window/SidePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="GreatLabel" type="Label" parent="Window/SidePanel/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+text = "Great :"
+label_settings = SubResource("LabelSettings_54vub")
+vertical_alignment = 1
+
+[node name="MarginContainer3" type="MarginContainer" parent="Window/SidePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="GoodLabel" type="Label" parent="Window/SidePanel/VBoxContainer/MarginContainer3"]
+layout_mode = 2
+text = "Good :"
+label_settings = SubResource("LabelSettings_3vi36")
+
+[node name="MarginContainer4" type="MarginContainer" parent="Window/SidePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="MissLabel" type="Label" parent="Window/SidePanel/VBoxContainer/MarginContainer4"]
+layout_mode = 2
+text = "Miss :"
+label_settings = SubResource("LabelSettings_pbylj")
+
+[node name="HTTPRequestSaveScore" type="HTTPRequest" parent="."]
+
+[connection signal="button_down" from="Window/Dock/DragButton" to="Window" method="_on_drag_button_button_down"]
+[connection signal="button_up" from="Window/Dock/DragButton" to="Window" method="_on_drag_button_button_up"]

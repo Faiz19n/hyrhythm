@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Orbitron:wght@400;900&display=swap');
+
+/* --- 1. RESET & BASE --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body, html { width: 100%; height: 100%; font-family: "Poppins", sans-serif; overflow-x: hidden; background: #1a1a2e; }
+
+.wireframe {
+    background: linear-gradient(180deg, #4b1d6e 0%, #82269e 50%, #ff44e0 100%);
+    background-size: 100% 200%;
+    animation: bgPulse 10s ease infinite;
+    width: 100%; height: 100vh;
+    position: relative;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+/* --- EFEK FALLING NEON NOTES (BACKGROUND ANIMATION) --- */
+.wireframe::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Membuat garis-garis neon vertikal tipis */
+    background-image: 
+        linear-gradient(90deg, transparent 20%, rgba(255, 68, 224, 0.15) 20.5%, transparent 21%),
+        linear-gradient(90deg, transparent 40%, rgba(255, 255, 255, 0.1) 40.5%, transparent 41%),
+        linear-gradient(90deg, transparent 60%, rgba(255, 68, 224, 0.15) 60.5%, transparent 61%),
+        linear-gradient(90deg, transparent 80%, rgba(255, 255, 255, 0.1) 80.5%, transparent 81%);
+    background-size: 100% 100%;
+    z-index: -1;
+}
+
+/* Animasi Note yang Jatuh - Versi BLOK PIANO & TRAIL */
+.wireframe::after {
+    content: "";
+    position: absolute;
+    top: -300px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* GRADIENT BARU: (to top) agar bagian bawah (0%) jadi kepala note yang solid */
+    background-image: 
+        linear-gradient(to top, #ff44e0 0%, #ff44e0 30%, transparent 100%), /* Jalur 1 */
+        linear-gradient(to top, #ffffff 0%, #ffffff 30%, transparent 100%), /* Jalur 2 */
+        linear-gradient(to top, #ff44e0 0%, #ff44e0 30%, transparent 100%), /* Jalur 3 */
+        linear-gradient(to top, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.8) 30%, transparent 100%), /* Jalur 4 */
+        linear-gradient(to top, #ff44e0 0%, #ff44e0 30%, transparent 100%), /* Jalur 5 */
+        linear-gradient(to top, #ffffff 0%, #ffffff 30%, transparent 100%), /* Jalur 6 */
+        linear-gradient(to top, #ff44e0 0%, #ff44e0 30%, transparent 100%), /* Jalur 7 */
+        linear-gradient(to top, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.6) 30%, transparent 100%); /* Jalur 8 */
+    
+    /* --- UKURAN BALOK (Ditingkatkan lebih lebar) --- */
+    background-size: 
+        80px 250px, 60px 320px, 90px 200px, 50px 380px, 
+        85px 230px, 65px 300px, 95px 180px, 55px 340px;
+    
+    background-repeat: no-repeat;
+
+    /* --- POSISI HORIZONTAL --- */
+    background-position: 
+        5% 0, 18% 0, 32% 0, 48% 0, 
+        62% 0, 75% 0, 88% 0, 96% 0;
+    
+    opacity: 0.4; 
+    animation: fallingNotes 5s linear infinite;
+    z-index: -1;
+    
+    /* Blur diperhalus agar kotaknya tetap terlihat tegas tapi punya glow */
+    filter: blur(2px); 
+}
+@keyframes fallingNotes {
+    0% { transform: translateY(0); opacity: 0; }
+    20% { opacity: 0.4; }
+    80% { opacity: 0.4; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* --- 2. HEADERS --- */
+.text-wrapper-3 {
+    position: absolute; 
+    top: 8vh;
+    width: 100%; text-align: center;
+    color: #ffffff; font-family: "Orbitron", sans-serif; font-weight: 900;
+    font-size: clamp(30px, 8vw, 60px); letter-spacing: 5px;
+    text-shadow: 0 0 20px rgba(255, 68, 224, 0.8); 
+    z-index: 10;
+}
+
+.text-wrapper {
+    position: relative;
+    margin-top: -35vh; 
+    color: rgba(255, 255, 255, 0.8); 
+    font-size: 18px; 
+    z-index: 10; 
+    text-align: center;
+}
+
+/* --- 3. SELECT MENU CONTAINERS --- */
+.menu-container {
+    display: flex; 
+    justify-content: center; 
+    gap: 30px;
+    z-index: 20;
+}
+
+.menu-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+   width: clamp(140px, 45vw, 170px); 
+    height: clamp(140px, 45vw, 170px);
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-decoration: none; 
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.menu-card:hover {
+    background: rgba(255, 68, 224, 0.2);
+    transform: translateY(-10px) scale(1.05);
+    border-color: #ff44e0;
+    box-shadow: 0 0 40px rgba(255, 68, 224, 0.7);
+}
+
+.menu-card img { width: 65px; height: auto; margin-bottom: 15px; }
+.menu-card span { color: white; font-family: "Orbitron"; font-size: 13px; font-weight: 900; }
+
+/* --- 4. BOXES LAIN --- */
+.login-box, .leaderboard-box {
+    background: rgba(25, 25, 50, 0.85); padding: 30px; border-radius: 25px;
+    width: 90%; max-width: 420px; text-align: center;
+    backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    z-index: 20;
+}
+
+/* --- 5. BUTTONS --- */
+.btn-container { position: absolute; bottom: 12%; width: 100%; display: flex; justify-content: center; z-index: 30; }
+
+.frame {
+    display: flex; align-items: center; justify-content: center;
+    background: #ff44e0; border-radius: 50px; border: none; 
+    cursor: pointer; transition: 0.3s; height: 50px; width: 100%;
+    text-decoration: none; box-shadow: 0 0 15px rgba(255, 68, 224, 0.4);
+}
+
+.frame:hover { 
+    transform: scale(1.05); 
+    background: #ffffff; 
+    box-shadow: 0 0 35px #ff44e0, 0 0 15px #ffffff; 
+}
+
+.text-wrapper-2 { color: #ffffff; font-size: 13px; font-weight: 900; font-family: "Orbitron"; text-transform: uppercase; transition: 0.2s; }
+.frame:hover .text-wrapper-2 { color: #ff44e0 !important; }
+
+.btn-back { background: transparent !important; border: 1px solid white !important; box-shadow: none !important; }
+
+/* --- 6. LAIN-LAIN --- */
+.form-input {
+    width: 100%; padding: 12px; margin: 8px 0;
+    background: rgba(255, 255, 255, 0.05); border: none;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff; font-size: 15px; outline: none;
+}
+label { color: #ff44e0; font-family: "Orbitron"; font-size: 11px; display: block; text-align: left; margin-top: 10px; }
+
+.slider-group { display: flex; justify-content: space-between; align-items: center; margin: 15px 0; color: white; }
+.slider-group span { font-weight: bold; color: #ff44e0; }
+
+.warning-box {
+    position: fixed; top: 20px; background: #ff4444; color: white;
+    padding: 12px 25px; border-radius: 10px; font-family: "Orbitron";
+    font-weight: 900; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 100;
+}
+
+.dfc-d-ab { 
+    position: absolute; 
+    top: 55%; left: 50%; 
+    transform: translate(-50%, -50%); 
+    width: 280px; 
+    z-index: 2; 
+}
+
+.android-label { position: absolute; bottom: 5%; width: 100%; text-align: center; color: white; font-family: "Orbitron"; font-size: 13px; opacity: 0.6; }
+
+@keyframes bgPulse { 0%, 100% { background-position: 0% 0%; } 50% { background-position: 0% 100%; } }
+
+/* =========================================
+   --- 7. KHUSUS LEADERBOARD & ALBUM --- 
+   (Ditambahkan tanpa mengubah kode di atas)
+========================================= */
+
+/* Container untuk Menu Pilihan Album */
+menu-container {
+    display: flex; 
+    justify-content: center; 
+    gap: 30px;
+    z-index: 20;
+    /* TAMBAHKAN BARIS INI */
+    flex-wrap: wrap; 
+}
+
+.select-hint { 
+    color: #ff44e0; 
+    font-family: "Orbitron"; 
+    font-size: 12px; 
+    margin-bottom: 20px; 
+    letter-spacing: 2px; 
+    text-shadow: 0 0 10px rgba(255, 68, 224, 0.5);
+}
+
+/* Grid 6 Album */
+.album-selection-grid {
+    display: grid; 
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 15px;
+}
+
+.album-link {
+    background: rgba(255, 255, 255, 0.05); 
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 20px; 
+    border-radius: 15px; 
+    text-decoration: none; 
+    transition: 0.3s;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+}
+
+.album-link span { 
+    color: white; 
+    font-family: "Orbitron"; 
+    font-weight: 900; 
+    font-size: 14px; 
+}
+
+.album-link:hover { 
+    background: rgba(255, 68, 224, 0.2); 
+    border-color: #ff44e0; 
+    box-shadow: 0 0 20px rgba(255, 68, 224, 0.6); 
+    transform: scale(1.05); 
+}
+
+/* Styling Tabel Top 3 di Halaman Album */
+.leaderboard-table { 
+    width: 100%; 
+    color: white; 
+    border-collapse: collapse; 
+    margin-top: 10px; 
+}
+
+.leaderboard-table th { 
+    color: #ff44e0; 
+    font-family: "Orbitron"; 
+    padding: 12px; 
+    border-bottom: 2px solid rgba(255,68,224,0.3); 
+    font-size: 12px; 
+}
+
+.leaderboard-table td { 
+    padding: 15px; 
+    border-bottom: 1px solid rgba(255,255,255,0.05); 
+    font-weight: 700; 
+}
+
+/* Warna Peringkat (Emas, Perak, Perunggu) */
+.top-1 { color: #ffeb3b; text-shadow: 0 0 10px rgba(255, 235, 59, 0.5); }
+.top-2 { color: #ffffff; }
+.top-3 { color: #cd7f32; }
+
+/* --- Tambahkan ini di paling bawah file CSS --- */
+@media (max-width: 600px) {
+    /* Agar judul HYRYTHM tidak terlalu raksasa di layar HP */
+    .text-wrapper-3 {
+        font-size: clamp(28px, 10vw, 45px);
+        top: 5vh;
+    }
+
+    /* Agar balok piano mengecil sedikit di HP supaya tidak menutupi tombol */
+    .wireframe::after {
+        background-size: 
+            8vw 150px, 6vw 200px, 9vw 120px, 5vw 250px, 
+            8vw 130px, 6vw 180px, 9vw 100px, 5vw 220px;
+    }
+
+    /* Agar box login/settings tidak mentok ke pinggir layar HP */
+    .login-box, .leaderboard-box {
+        width: 95%;
+        padding: 20px;
+    }
+}

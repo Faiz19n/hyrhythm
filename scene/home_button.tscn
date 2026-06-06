@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://b21wau7lx723d"]
+
+[ext_resource type="Texture2D" uid="uid://bkck4r6b4tbyw" path="res://assets/home.png" id="1_okpvn"]
+[ext_resource type="Script" uid="uid://b1ap8388vnfxr" path="res://scripts/home_button.gd" id="2_yh5un"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_yh5un"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_j7th7"]
+events = [SubResource("InputEventKey_yh5un")]
+
+[node name="HomeButton" type="Button"]
+offset_right = 50.0
+offset_bottom = 50.0
+shortcut = SubResource("Shortcut_j7th7")
+icon = ExtResource("1_okpvn")
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("2_yh5un")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,0 +1,37 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Main Menu - HYRYTHM</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        /* MENCEGAH SCROLLBAR BOCOR */
+        body, html {
+            overflow: hidden; 
+            margin: 0; 
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <main class="wireframe">
+        <h1 class="text-wrapper-3">MAIN MENU</h1>
+        <p class="text-wrapper" style="text-align: center;">Welcome back, <span style="color: #ff44e0;">{{ username }}</span></p>
+
+        <div class="btn-container" style="margin-top: 30px;">
+            <a href="{% url 'web_leaderboard' %}" class="frame" style="width: 250px; margin-bottom: 15px;">
+                <span class="text-wrapper-2">LEADERBOARD</span>
+            </a>
+            
+            <a href="{% url 'web_settings' %}" class="frame" style="width: 250px; margin-bottom: 15px;">
+                <span class="text-wrapper-2">ACCOUNT SETTINGS</span>
+            </a>
+
+            <a href="{% url 'web_logout' %}" class="frame btn-back" style="width: 250px;">
+                <span class="text-wrapper-2" style="color: white;">LOGOUT</span>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

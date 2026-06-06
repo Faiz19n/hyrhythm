@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://defg06yccyug4"
+path="res://.godot/imported/audio.mp3-67f60513d5ad79f4e99e889c102ca0c3.mp3str"
+
+[deps]
+
+source_file="res://charts/996 Li Huayu/audio.mp3"
+dest_files=["res://.godot/imported/audio.mp3-67f60513d5ad79f4e99e889c102ca0c3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

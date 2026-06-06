@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings - HYRYTHM</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        body, html { overflow: hidden; margin: 0; padding: 0; }
+        /* CSS TOMBOL POJOK KIRI ATAS */
+        .btn-top-left {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 120px;
+            z-index: 100;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <main class="wireframe">
+        <a href="{% url 'web_menu' %}" class="frame btn-back btn-top-left" style="text-decoration: none;">
+            <span class="text-wrapper-2" style="font-size: 14px;">BACK</span>
+        </a>
+
+        <h1 class="text-wrapper-3" style="margin-top: 10px;">SETTINGS</h1>
+        <p class="text-wrapper" style="text-align: center;">Welcome, <span style="color: #ff44e0;">{{ player.username }}</span></p>
+
+        <div class="login-box" style="margin-top: 20px;">
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="update">
+                
+                <p style="color: white; margin-bottom: 10px; font-family: 'Orbitron'; font-size: 14px;">SCROLL SPEED</p>
+                <input type="number" name="scroll_speed" class="form-input" value="{{ player.scroll_speed }}" step="any" required>
+
+                <p style="color: white; margin-bottom: 10px; margin-top: 15px; font-family: 'Orbitron'; font-size: 14px;">PARTNER</p>
+                <select name="partner" class="form-input" style="background-color: #2b2b2b; color: white; border: 2px solid white;">
+                    <option value="None" {% if player.partner == 'None' %}selected{% endif %}>None</option>
+                    <option value="Tanuki Chan" {% if player.partner == 'Tanuki Chan' %}selected{% endif %}>Tanuki Chan</option>
+                    <option value="Gray Chan" {% if player.partner == 'Gray Chan' %}selected{% endif %}>Gray Chan</option>
+                </select>
+
+                <button type="submit" class="frame" style="margin-top: 25px; width: 100%; border: none; background: transparent; cursor: pointer;">
+                    <span class="text-wrapper-2">SAVE CHANGES</span>
+                </button>
+            </form>
+
+            <form method="POST" style="margin-top: 15px;" onsubmit="return confirm('Are you sure you want to DELETE your account? This cannot be undone!');">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="delete">
+                <button type="submit" class="frame" style="width: 100%; border: none; background: transparent; cursor: pointer;">
+                    <span class="text-wrapper-2" style="color: #ff44e0;">DELETE ACCOUNT</span>
+                </button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

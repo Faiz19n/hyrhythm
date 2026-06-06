@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cf3072wv572ry"
+path="res://.godot/imported/audio.mp3-3c708c372724c6b2618322ef4589c0a9.mp3str"
+
+[deps]
+
+source_file="res://charts/Vitality t+pazolite Remix/audio.mp3"
+dest_files=["res://.godot/imported/audio.mp3-3c708c372724c6b2618322ef4589c0a9.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

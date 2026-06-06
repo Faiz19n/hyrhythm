@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://ck2y1wu0s7ov8"]
+
+[ext_resource type="Script" uid="uid://c5i25thv4pwg6" path="res://scripts/note.gd" id="1_aw0x3"]
+
+[node name="Note" type="Node2D"]
+position = Vector2(0, 543)
+script = ExtResource("1_aw0x3")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -50.0
+offset_top = -10.0
+offset_right = 50.0
+offset_bottom = 10.0

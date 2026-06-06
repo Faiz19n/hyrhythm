@@ -1,0 +1,569 @@
+[gd_scene load_steps=29 format=3 uid="uid://c88f4dso1ivcw"]
+
+[ext_resource type="Script" uid="uid://c6lp3x32w74c4" path="res://scripts/music_select.gd" id="1_2jm7d"]
+[ext_resource type="Texture2D" uid="uid://o08nddk2lstb" path="res://assets/folder_1.png" id="1_3j6gc"]
+[ext_resource type="FontFile" uid="uid://do1s18uoxh4gh" path="res://assets/ARIAL.TTF" id="2_ky1nh"]
+[ext_resource type="Script" uid="uid://d082dg1ix8mlw" path="res://scripts/music_window.gd" id="2_wr5rm"]
+[ext_resource type="Texture2D" uid="uid://dat1nc4fo61ol" path="res://assets/folder_2.png" id="3_ky1nh"]
+[ext_resource type="Texture2D" uid="uid://c8w3yf5wi1q7j" path="res://icon.svg" id="3_u38x1"]
+[ext_resource type="Texture2D" uid="uid://cg5241liwrgy0" path="res://assets/folder_3.png" id="4_2jm7d"]
+[ext_resource type="FontFile" uid="uid://sbsfpmmy5hbq" path="res://assets/zpix.ttf" id="5_oao6f"]
+
+[sub_resource type="Gradient" id="Gradient_n4st5"]
+colors = PackedColorArray(0.32630786, 0.30051574, 0.7765237, 1, 1, 0.5137255, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_negk7"]
+gradient = SubResource("Gradient_n4st5")
+fill_to = Vector2(0, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_negk7"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 31
+corner_radius_top_right = 31
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lfu3g"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.16078432, 0.13725491, 0.30588236, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wr5rm"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u38x1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oao6f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u38x1"]
+bg_color = Color(0.8089983, 0.8089983, 0.80899817, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_65axv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jib5e"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f4xqo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2jm7d"]
+font = ExtResource("5_oao6f")
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+outline_size = 2
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oq8bf"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6872149, 0.68721503, 0.6872149, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oq8bf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_k8ke8"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1tx3q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_elkcq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2vf80"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oao6f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ky1nh"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="MusicSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2jm7d")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_negk7")
+metadata/_edit_lock_ = true
+
+[node name="Dimmer" type="ColorRect" parent="Background"]
+self_modulate = Color(1, 1, 1, 0.4509804)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+metadata/_edit_lock_ = true
+
+[node name="Window" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = 50.0
+offset_right = -100.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_negk7")
+script = ExtResource("2_wr5rm")
+max_bounds = Vector2(200, 100)
+
+[node name="ColorRect" type="ColorRect" parent="Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 254.0
+offset_right = -692.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.69965345, 0.69965345, 0.69965345, 1)
+
+[node name="Dock" type="Panel" parent="Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -513.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lfu3g")
+
+[node name="DragButton" type="Button" parent="Window/Dock"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxFlat_wr5rm")
+flat = true
+
+[node name="ItemList" type="ItemList" parent="Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 287.0
+offset_top = 49.0
+offset_right = -31.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hovered_color = Color(0, 0, 0, 1)
+theme_override_constants/v_separation = 20
+theme_override_constants/outline_size = 1
+theme_override_constants/line_separation = 4
+theme_override_constants/icon_margin = 9
+theme_override_fonts/font = ExtResource("5_oao6f")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/panel = SubResource("StyleBoxEmpty_u38x1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_oao6f")
+theme_override_styles/hovered = SubResource("StyleBoxFlat_u38x1")
+theme_override_styles/hovered_selected = SubResource("StyleBoxEmpty_65axv")
+theme_override_styles/hovered_selected_focus = SubResource("StyleBoxEmpty_jib5e")
+
+[node name="DetailsPanel" type="Panel" parent="Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 288.0
+offset_top = 47.0
+offset_right = -26.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_f4xqo")
+
+[node name="CoverImage" type="TextureRect" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 65.0
+offset_top = 59.0
+offset_right = -373.0
+offset_bottom = -229.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_u38x1")
+expand_mode = 1
+
+[node name="TitleLabel" type="Label" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 306.0
+offset_top = 63.0
+offset_right = -63.0
+offset_bottom = -393.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Tittle"
+label_settings = SubResource("LabelSettings_2jm7d")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="PartnerLabel" type="Label" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -296.0
+offset_top = 3.0
+offset_right = -665.0
+offset_bottom = -453.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Partner"
+label_settings = SubResource("LabelSettings_2jm7d")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="PartnerDetailLabel" type="Label" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -296.0
+offset_top = 257.0
+offset_right = -665.0
+offset_bottom = -199.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Detail"
+label_settings = SubResource("LabelSettings_2jm7d")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="DifficultyOption" type="OptionButton" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 306.0
+offset_top = 193.0
+offset_right = -67.0
+offset_bottom = -234.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.18000469, 0.18000486, 0.18000537, 1)
+theme_override_colors/font_pressed_color = Color(0.42365062, 0.42365065, 0.42365062, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.57700837, 0.5770084, 0.57700825, 1)
+theme_override_fonts/font = ExtResource("2_ky1nh")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_oq8bf")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_oq8bf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_k8ke8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1tx3q")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_elkcq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2vf80")
+alignment = 1
+
+[node name="PartnerImage" type="TextureRect" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -259.0
+offset_top = 41.0
+offset_right = -697.0
+offset_bottom = -247.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+
+[node name="PartnerOption" type="OptionButton" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -273.0
+offset_top = 328.0
+offset_right = -685.0
+offset_bottom = -114.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.18000469, 0.18000486, 0.18000537, 1)
+theme_override_colors/font_pressed_color = Color(0.42365062, 0.42365065, 0.42365062, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.57700837, 0.5770084, 0.57700825, 1)
+theme_override_fonts/font = ExtResource("2_ky1nh")
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_oq8bf")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_oq8bf")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_k8ke8")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_1tx3q")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_elkcq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2vf80")
+alignment = 1
+
+[node name="SpeedValueLabel" type="Label" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 52.0
+offset_top = 305.0
+offset_right = -359.0
+offset_bottom = -152.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Scroll Speed"
+label_settings = SubResource("LabelSettings_2jm7d")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SpeedSlider" type="HSlider" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 68.0
+offset_top = 324.0
+offset_right = -377.0
+offset_bottom = -88.0
+grow_horizontal = 2
+grow_vertical = 2
+min_value = 300.0
+max_value = 2000.0
+value = 800.0
+rounded = true
+
+[node name="PlayButton" type="Button" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 350.0
+offset_top = 393.0
+offset_right = -93.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.15127593, 0.15127611, 0.15127608, 1)
+theme_override_colors/font_pressed_color = Color(0.7162962, 0.7162962, 0.7162962, 1)
+theme_override_fonts/font = ExtResource("5_oao6f")
+theme_override_font_sizes/font_size = 25
+text = "Play"
+flat = true
+
+[node name="BackButton" type="Button" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 78.0
+offset_top = 393.0
+offset_right = -365.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.15127593, 0.15127611, 0.15127608, 1)
+theme_override_colors/font_pressed_color = Color(0.7162962, 0.7162962, 0.7162962, 1)
+theme_override_fonts/font = ExtResource("5_oao6f")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oao6f")
+text = "Back"
+flat = true
+
+[node name="RankingButton" type="Button" parent="Window/DetailsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -259.0
+offset_top = 393.0
+offset_right = -702.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.15127593, 0.15127611, 0.15127608, 1)
+theme_override_colors/font_pressed_color = Color(0.7162962, 0.7162962, 0.7162962, 1)
+theme_override_fonts/font = ExtResource("5_oao6f")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oao6f")
+text = "Ranking"
+flat = true
+
+[node name="SidePanel" type="Panel" parent="Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 34.0
+offset_right = -699.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ky1nh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Window/SidePanel"]
+layout_mode = 0
+offset_right = 232.0
+offset_bottom = 498.0
+
+[node name="File1" type="HBoxContainer" parent="Window/SidePanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="icon" type="TextureRect" parent="Window/SidePanel/VBoxContainer/File1"]
+layout_mode = 2
+texture = ExtResource("1_3j6gc")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Window/SidePanel/VBoxContainer/File1"]
+layout_mode = 2
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_bottom = 23
+
+[node name="Label" type="Label" parent="Window/SidePanel/VBoxContainer/File1/MarginContainer"]
+layout_mode = 2
+text = "Documents"
+label_settings = SubResource("LabelSettings_2jm7d")
+
+[node name="File3" type="HBoxContainer" parent="Window/SidePanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="icon" type="TextureRect" parent="Window/SidePanel/VBoxContainer/File3"]
+layout_mode = 2
+texture = ExtResource("1_3j6gc")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Window/SidePanel/VBoxContainer/File3"]
+layout_mode = 2
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_bottom = 23
+
+[node name="Label" type="Label" parent="Window/SidePanel/VBoxContainer/File3/MarginContainer"]
+layout_mode = 2
+text = "Random Stuff"
+label_settings = SubResource("LabelSettings_2jm7d")
+
+[node name="File2" type="HBoxContainer" parent="Window/SidePanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="icon" type="TextureRect" parent="Window/SidePanel/VBoxContainer/File2"]
+layout_mode = 2
+texture = ExtResource("3_ky1nh")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Window/SidePanel/VBoxContainer/File2"]
+layout_mode = 2
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_bottom = 23
+
+[node name="Label" type="Label" parent="Window/SidePanel/VBoxContainer/File2/MarginContainer"]
+layout_mode = 2
+text = "Musics"
+label_settings = SubResource("LabelSettings_2jm7d")
+
+[node name="File4" type="HBoxContainer" parent="Window/SidePanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="icon" type="TextureRect" parent="Window/SidePanel/VBoxContainer/File4"]
+layout_mode = 2
+texture = ExtResource("4_2jm7d")
+expand_mode = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Window/SidePanel/VBoxContainer/File4"]
+layout_mode = 2
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_bottom = 23
+
+[node name="Label" type="Label" parent="Window/SidePanel/VBoxContainer/File4/MarginContainer"]
+layout_mode = 2
+text = "My Trash"
+label_settings = SubResource("LabelSettings_2jm7d")
+
+[node name="AccountButton" type="Button" parent="Window/SidePanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 49.0
+offset_top = 421.0
+offset_right = -80.0
+offset_bottom = -39.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.15127593, 0.15127611, 0.15127608, 1)
+theme_override_colors/font_pressed_color = Color(0.7162962, 0.7162962, 0.7162962, 1)
+theme_override_fonts/font = ExtResource("5_oao6f")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/pressed = SubResource("StyleBoxFlat_oao6f")
+text = "Account"
+flat = true
+
+[node name="HTTPRequestSettings" type="HTTPRequest" parent="."]
+
+[connection signal="button_down" from="Window/Dock/DragButton" to="Window" method="_on_drag_button_button_down"]
+[connection signal="button_up" from="Window/Dock/DragButton" to="Window" method="_on_drag_button_button_up"]
+[connection signal="item_selected" from="Window/DetailsPanel/PartnerOption" to="." method="_on_partner_option_item_selected"]
+[connection signal="pressed" from="Window/DetailsPanel/RankingButton" to="." method="_on_ranking_button_pressed"]
+[connection signal="pressed" from="Window/SidePanel/AccountButton" to="." method="_on_account_button_pressed"]

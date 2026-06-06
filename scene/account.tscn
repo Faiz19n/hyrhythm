@@ -1,0 +1,172 @@
+[gd_scene load_steps=8 format=3 uid="uid://buv0aon772v4l"]
+
+[ext_resource type="Script" uid="uid://cxacmjt0ufnwv" path="res://scripts/account.gd" id="1_ujsm1"]
+[ext_resource type="Script" uid="uid://d082dg1ix8mlw" path="res://scripts/music_window.gd" id="2_0r524"]
+[ext_resource type="FontFile" uid="uid://sbsfpmmy5hbq" path="res://assets/zpix.ttf" id="3_mntt1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7d0ca"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 31
+corner_radius_top_right = 31
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+corner_detail = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_moskk"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.16078432, 0.13725491, 0.30588236, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[sub_resource type="InputEventKey" id="InputEventKey_yh5un"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_gnn0m"]
+events = [SubResource("InputEventKey_yh5un")]
+
+[node name="account" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ujsm1")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.09803922)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 60
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 60
+metadata/_edit_use_anchors_ = true
+
+[node name="Window" type="Panel" parent="ColorRect/MarginContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7d0ca")
+script = ExtResource("2_0r524")
+max_bounds = Vector2(200, 100)
+
+[node name="Dock" type="Panel" parent="ColorRect/MarginContainer/Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -494.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_moskk")
+
+[node name="BackButton" type="Button" parent="ColorRect/MarginContainer/Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 45.0
+offset_top = 447.0
+offset_right = -590.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.15127593, 0.15127611, 0.15127608, 1)
+theme_override_colors/font_pressed_color = Color(0.7162962, 0.7162962, 0.7162962, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_mntt1")
+theme_override_font_sizes/font_size = 25
+shortcut = SubResource("Shortcut_gnn0m")
+text = "Back"
+flat = true
+
+[node name="LogOutButton" type="Button" parent="ColorRect/MarginContainer/Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 199.0
+offset_top = 447.0
+offset_right = -436.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.15127593, 0.15127611, 0.15127608, 1)
+theme_override_colors/font_pressed_color = Color(0.7162962, 0.7162962, 0.7162962, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_mntt1")
+theme_override_font_sizes/font_size = 25
+shortcut = SubResource("Shortcut_gnn0m")
+text = "Log Out"
+flat = true
+
+[node name="DeleteButton" type="Button" parent="ColorRect/MarginContainer/Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 609.0
+offset_top = 447.0
+offset_right = -12.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.15127593, 0.15127611, 0.15127608, 1)
+theme_override_colors/font_pressed_color = Color(0.7162962, 0.7162962, 0.7162962, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_mntt1")
+theme_override_font_sizes/font_size = 16
+shortcut = SubResource("Shortcut_gnn0m")
+text = "Delete Account"
+flat = true
+
+[node name="HistoryText" type="RichTextLabel" parent="ColorRect/MarginContainer/Window"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 25.0
+offset_top = 44.0
+offset_right = -25.0
+offset_bottom = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+theme_override_fonts/normal_font = ExtResource("3_mntt1")
+theme_override_font_sizes/normal_font_size = 25
+bbcode_enabled = true
+metadata/_edit_lock_ = true
+
+[node name="HTTPHistory" type="HTTPRequest" parent="."]
+
+[node name="HTTPDelete" type="HTTPRequest" parent="."]
+
+[node name="DeleteConfirmation" type="ConfirmationDialog" parent="."]
+dialog_text = "Akun akan dihapus!"
+
+[connection signal="confirmed" from="DeleteConfirmation" to="." method="_on_delete_confirmed"]

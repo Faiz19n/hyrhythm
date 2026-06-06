@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HYRYTHM - Start</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <style>
+        /* MENCEGAH SCROLLBAR BOCOR */
+        body, html {
+            overflow: hidden; 
+            margin: 0; 
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    <main class="wireframe">
+        <h1 class="text-wrapper-3">HYRYTHM</h1>
+        <p class="text-wrapper" style="text-align: center;">Explore Game in our mobile app!</p>
+
+        <img src="{% static 'img/antarmuka.png' %}" class="dfc-d-ab" alt="Mascot" style="display: block; margin: 0 auto;">
+
+        <div class="btn-container" style="margin-top: 20px;">
+            <a href="{% url 'web_login' %}" class="frame" style="width: 280px;">
+                <span class="text-wrapper-2">Continue in Browser</span>
+            </a>
+        </div>
+
+        <p class="android-label" style="text-align: center; margin-top: 20px; color: white;">HYRYTHM FOR ANDROID</p>
+    </main>
+</body>
+</html>

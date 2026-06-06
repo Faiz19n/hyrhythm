@@ -1,0 +1,284 @@
+[gd_scene load_steps=32 format=3 uid="uid://cf8jcxc3leaxn"]
+
+[ext_resource type="Texture2D" uid="uid://5oxkdvj1guu2" path="res://assets/windows.png" id="1_teixw"]
+[ext_resource type="Script" uid="uid://ckkgjgrkunkes" path="res://scripts/partner_windows.gd" id="2_mxt45"]
+[ext_resource type="Texture2D" uid="uid://dxi4tyu3eofum" path="res://assets/partner/gray_good.png" id="3_6h7o4"]
+[ext_resource type="Texture2D" uid="uid://c3lpb2mgrpfep" path="res://assets/partner/tanuki_good.png" id="3_mxt45"]
+[ext_resource type="Texture2D" uid="uid://dnok51nnbw1m4" path="res://assets/partner/gray_great.png" id="4_ayl15"]
+[ext_resource type="Texture2D" uid="uid://b3bjgxs8v721y" path="res://assets/partner/tanuki_great.png" id="4_mxt45"]
+[ext_resource type="Texture2D" uid="uid://dnm3o1aavst4g" path="res://assets/partner/gray_miss.png" id="5_1g64o"]
+[ext_resource type="Texture2D" uid="uid://bit3wnldurfg1" path="res://assets/partner/tanuki_miss.png" id="5_va6qr"]
+
+[sub_resource type="Animation" id="Animation_xwcet"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PartnerWindows/Partner:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1.0738326)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PartnerWindows/Partner:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.4958434, 33.923645)]
+}
+
+[sub_resource type="Animation" id="Animation_33cqm"]
+resource_name = "perfect"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PartnerWindows/Partner:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1.0738326), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PartnerWindows/Partner:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 43.381958), Vector2(1.4958434, 33.923645), Vector2(0, 43.381958)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p1ry8"]
+_data = {
+&"RESET": SubResource("Animation_xwcet"),
+&"perfect": SubResource("Animation_33cqm")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c03yv"]
+atlas = ExtResource("3_6h7o4")
+region = Rect2(0, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qrdr"]
+atlas = ExtResource("3_6h7o4")
+region = Rect2(355, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_amn0x"]
+atlas = ExtResource("3_6h7o4")
+region = Rect2(710, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uu5ob"]
+atlas = ExtResource("4_ayl15")
+region = Rect2(0, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dprby"]
+atlas = ExtResource("4_ayl15")
+region = Rect2(355, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sqc5c"]
+atlas = ExtResource("4_ayl15")
+region = Rect2(710, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dpf8o"]
+atlas = ExtResource("5_1g64o")
+region = Rect2(0, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yl21w"]
+atlas = ExtResource("5_1g64o")
+region = Rect2(355, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0a8by"]
+atlas = ExtResource("5_1g64o")
+region = Rect2(710, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_va6qr"]
+atlas = ExtResource("3_mxt45")
+region = Rect2(0, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7mps"]
+atlas = ExtResource("3_mxt45")
+region = Rect2(355, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1p1g3"]
+atlas = ExtResource("3_mxt45")
+region = Rect2(710, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6h7o4"]
+atlas = ExtResource("4_mxt45")
+region = Rect2(0, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayl15"]
+atlas = ExtResource("4_mxt45")
+region = Rect2(355, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g64o"]
+atlas = ExtResource("4_mxt45")
+region = Rect2(710, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8f642"]
+atlas = ExtResource("5_va6qr")
+region = Rect2(0, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vhm3f"]
+atlas = ExtResource("5_va6qr")
+region = Rect2(355, 0, 355, 261)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kkyw2"]
+atlas = ExtResource("5_va6qr")
+region = Rect2(710, 0, 355, 261)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_17rxn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c03yv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qrdr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_amn0x")
+}],
+"loop": true,
+"name": &"Gray_good",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uu5ob")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dprby")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sqc5c")
+}],
+"loop": true,
+"name": &"Gray_great",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dpf8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yl21w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0a8by")
+}],
+"loop": true,
+"name": &"Gray_miss",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_va6qr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7mps")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1p1g3")
+}],
+"loop": true,
+"name": &"Tanuki Chan_good",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6h7o4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ayl15")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1g64o")
+}],
+"loop": true,
+"name": &"Tanuki Chan_great",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8f642")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vhm3f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kkyw2")
+}],
+"loop": true,
+"name": &"Tanuki Chan_miss",
+"speed": 8.0
+}]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_teixw"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0)
+draw_center = false
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+expand_margin_left = 2.0
+expand_margin_top = 2.0
+expand_margin_right = 2.0
+expand_margin_bottom = 2.0
+
+[node name="PartnerWindows" type="Sprite2D"]
+scale = Vector2(0.66847825, 0.66847825)
+texture = ExtResource("1_teixw")
+script = ExtResource("2_mxt45")
+
+[node name="PartnerAnimation" type="AnimationPlayer" parent="."]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_p1ry8")
+}
+
+[node name="Partner" type="AnimatedSprite2D" parent="."]
+position = Vector2(1.4958434, 33.923645)
+scale = Vector2(1, 1.0738326)
+sprite_frames = SubResource("SpriteFrames_17rxn")
+animation = &"Tanuki Chan_great"
+
+[node name="DragButton" type="Button" parent="."]
+offset_left = -189.98383
+offset_top = -182.50406
+offset_right = 145.10553
+offset_bottom = -149.59348
+theme_override_styles/focus = SubResource("StyleBoxFlat_teixw")
+flat = true
+
+[node name="WindowsButton" type="Button" parent="."]
+offset_left = 151.08932
+offset_top = -179.51219
+offset_right = 178.06503
+offset_bottom = -148.51219
+theme_override_styles/focus = SubResource("StyleBoxFlat_teixw")
+flat = true
+
+[connection signal="button_down" from="DragButton" to="." method="_on_drag_button_button_down"]
+[connection signal="button_up" from="DragButton" to="." method="_on_drag_button_button_up"]
+[connection signal="pressed" from="WindowsButton" to="." method="_on_windows_button_pressed"]

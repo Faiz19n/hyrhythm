@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dvce7t8s7umuj"
+path="res://.godot/imported/audio.mp3-23818dc957024b47111b2312640dc97e.mp3str"
+
+[deps]
+
+source_file="res://charts/ONOMATO Pairing!!! t+pazolite feat. Nanahira/audio.mp3"
+dest_files=["res://.godot/imported/audio.mp3-23818dc957024b47111b2312640dc97e.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
